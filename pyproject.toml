@@ -656,7 +656,11 @@ pip-deps = [
     "copier>=9.19.1",
     "grayskull>=3.2.0",
     "nbqa>=1.10.0",
+<<<<<<< before updating
     "prek>=0.5.12",
+=======
+    "prek>=0.5.11",
+>>>>>>> after updating
     "pyrefly>=1.5.0",
     "pyright>=1.1.414",
     "rooster>=0.1.1",
