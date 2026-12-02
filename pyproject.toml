@@ -1,7 +1,7 @@
 [build-system]
 build-backend = "uv_build"
 requires = [
-    "uv-build>=0.13.9,<0.14.0",
+    "uv-build>=0.13.10,<0.14.0",
 ]
 
 [project]
@@ -656,13 +656,13 @@ pip-deps = [
     "copier>=9.19.1",
     "grayskull>=3.2.0",
     "nbqa>=1.10.0",
-    "prek>=0.5.12",
+    "prek>=0.6.0",
     "pyrefly>=1.5.0",
     "pyright>=1.1.414",
     "rooster>=0.1.1",
     "rust-just>=1.59.0",
     "twine>=7.0.0",
-    "ty>=0.0.108",
+    "ty>=0.0.110",
 ]
 groups = [
     "basedpyright",
