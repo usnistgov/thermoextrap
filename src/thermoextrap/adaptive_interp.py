@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import logging
 from itertools import chain, islice, pairwise
-from typing import TYPE_CHECKING, Generic
+from typing import TYPE_CHECKING, Generic, cast
 
 import numpy as np
 import xarray as xr
@@ -70,7 +70,7 @@ def window(seq: Iterable[_T], n: int = 2) -> Iterator[tuple[_T, ...]]:
 def relative_fluctuations(da: DataT, dim: str) -> tuple[DataT, DataT]:
     """Calculate relative mean and relative error of DataArray along dimension."""
     ave = da.mean(dim)
-    err = da.std(dim) / np.abs(ave)
+    err = da.std(dim) / cast("DataT", np.abs(cast("Any", ave)))
     err = err.where(~np.isinf(err))
 
     return ave, err
