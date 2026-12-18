@@ -1,5 +1,5 @@
 """Settings for doctests and nbval tests."""
-# ruff:file-ignore[missing-type-function-argument,undocumented-public-function]
+# ruff:file-ignore[unannotated-parameter,undocumented-public-function]
 
 import pytest
 
@@ -13,7 +13,7 @@ def pytest_collectstart(collector) -> None:
         )
 
 
-def pytest_ignore_collect(collection_path) -> None:  # ruff:ignore[unused-function-argument]
+def pytest_ignore_collect(collection_path) -> None:  # ruff:ignore[unused-function-parameter]
     return False
 
 

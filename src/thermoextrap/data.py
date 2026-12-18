@@ -93,7 +93,7 @@ def _meta_converter(meta: DataCallbackABC | None) -> DataCallbackABC:
     return meta
 
 
-def _meta_validator(self: Any, attribute: attrs.Attribute[Any], meta: Any) -> None:  # ruff:ignore[unused-function-argument]
+def _meta_validator(self: Any, attribute: attrs.Attribute[Any], meta: Any) -> None:  # ruff:ignore[unused-function-parameter]
     if not isinstance(meta, DataCallbackABC):
         msg = "meta must be None or subclass of DataCallbackABC"
         raise TypeError(msg)
@@ -102,7 +102,7 @@ def _meta_validator(self: Any, attribute: attrs.Attribute[Any], meta: Any) -> No
 
 def _validate_weight(
     instance: DataCentralMomentsVals[Any],
-    attribute: Any,  # ruff:ignore[unused-function-argument]
+    attribute: Any,  # ruff:ignore[unused-function-parameter]
     value: object,
 ) -> None:
     if value is None or isinstance(value, (np.ndarray, xr.DataArray)):
@@ -117,7 +117,7 @@ def _validate_weight(
 
 def _validate_dxduave(
     instance: DataCentralMomentsVals[DataT],
-    attribute: Any,  # ruff:ignore[unused-function-argument]
+    attribute: Any,  # ruff:ignore[unused-function-parameter]
     value: object,
 ) -> None:
     if value is None:
@@ -279,7 +279,7 @@ class DataCallback(DataCallbackABC):
         pass
 
     @override
-    def deriv_args(  # ruff:ignore[no-self-use]
+    def deriv_args(  # ruff:ignore[unused-self]
         self,
         data: SupportsData[Any],
         *,
@@ -886,7 +886,7 @@ class DataCentralMoments(DataCentralMomentsBase[DataT]):
 
     @classmethod
     @docfiller_shared.decorate
-    def from_resample_vals(  # ruff:ignore[too-many-arguments, too-many-positional-arguments]
+    def from_resample_vals(  # ruff:ignore[too-many-parameters, too-many-positional-parameters]
         cls,
         xv: DataT,
         uv: xr.DataArray,

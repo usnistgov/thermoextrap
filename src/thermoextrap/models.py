@@ -75,8 +75,8 @@ docfiller_shared = DOCFILLER_SHARED.levels_to_top("cmomy", "xtrap")
 
 # * Utils ------------------------------------------------------------------------------
 def _validate_supports_getitem(
-    instance: Any,  # ruff:ignore[unused-function-argument]
-    attribute: attrs.Attribute[Any],  # ruff:ignore[unused-function-argument]
+    instance: Any,  # ruff:ignore[unused-function-parameter]
+    attribute: attrs.Attribute[Any],  # ruff:ignore[unused-function-parameter]
     value: Any,
 ) -> None:
     if not isinstance(value, SupportsGetItem):
@@ -126,7 +126,7 @@ class SymFuncBase(sp.Function):  # type: ignore[misc,name-defined]
         raise NotImplementedError
 
     @classmethod
-    def eval(cls, beta: Symbol) -> Any:  # ruff:ignore[unused-class-method-argument]
+    def eval(cls, beta: Symbol) -> Any:  # ruff:ignore[unused-class-method-parameter]
         """
         Evaluate function.
 
