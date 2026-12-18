@@ -1,7 +1,7 @@
 [build-system]
 build-backend = "uv_build"
 requires = [
-    "uv-build>=0.13.13,<0.14.0",
+    "uv-build>=0.13.14,<0.14.0",
 ]
 
 [project]
@@ -207,20 +207,20 @@ docstring-code-format = true
 
 [tool.ruff.lint.per-file-ignores]
 "src/**" = [
-    "docstring-extraneous-returns",
-    "docstring-missing-yields",
-    "ERA",                                # - eradicate (want to keep some stuff)
-    "invalid-argument-name",
-    "invalid-class-name",
-    "invalid-function-name",
+    "ERA",                                  # - eradicate (want to keep some stuff)
+    "extraneous-docstring-returns-section",
     "line-contains-todo",
-    "magic-value-comparison",             # - numbers in comparison sometimes ok
+    "magic-value-comparison",               # - numbers in comparison sometimes ok
+    "missing-docstring-yields-section",
     "missing-todo-link",
     "mixed-case-variable-in-class-scope",
-    "PD",                                 # - not using pandas?
+    "non-camel-case-class-name",
+    "non-lowercase-function-name",
+    "non-lowercase-parameter-name",
+    "PD",                                   # - not using pandas?
     "printf-string-formatting",
-    "undocumented-public-method",         # - Missing docstring in public method
-    "unused-method-argument",
+    "undocumented-public-method",           # - Missing docstring in public method
+    "unused-method-parameter",
 ]
 "tests/**" = [
     "ANN",
@@ -237,36 +237,36 @@ docstring-code-format = true
 ]
 "examples/**" = [
     "ANN",
-    "blank-lines-after-function-or-class",
-    "blank-lines-top-level",
     "D",
     "ERA",
     "glob",
-    "invalid-argument-name",
-    "invalid-class-name",
-    "invalid-function-name",
     "magic-value-comparison",
+    "missing-blank-lines-after-top-level-definition",
+    "missing-blank-lines-before-top-level-definition",
     "mixed-case-variable-in-global-scope",
     "non-augmented-assignment",
+    "non-camel-case-class-name",
+    "non-lowercase-function-name",
+    "non-lowercase-parameter-name",
     "non-lowercase-variable-in-function",
     "os-path-expanduser",
     "print",
-    "unused-function-argument",
-    "unused-method-argument",
-    "useless-expression",                  # - Don't remove useless expressions in notebooks
+    "unused-function-parameter",
+    "unused-method-parameter",
+    "useless-expression",                              # - Don't remove useless expressions in notebooks
 ]
 "src/**/gpr_active/*.py" = [
-    "no-self-use",
     "non-lowercase-variable-in-function",
     "too-many-locals",
+    "unused-self",
 ]
 "examples/usage/gpr/**/*.ipynb" = [
-    "function-call-in-default-argument",
+    "function-call-in-parameter-default",
     "future-rewritable-type-annotation",
     "manual-list-comprehension",
-    "no-self-use",
     "too-many-return-statements",
     "try-except-in-loop",
+    "unused-self",
 ]
 
 [tool.ruff.lint]
@@ -274,26 +274,26 @@ select = [
     "ALL",
 ]
 ignore = [
-    "any-type",                             # - Any ok sometimes
-    "COM",                                  # - flake8-commas, formatter should take care of this?
-    "CPY",                                  # - Don't require copyright
-    "docstring-missing-exception",          # - Missing raises from documentation
-    "docstring-missing-returns",            # - Missing return from documentation
-    "FBT",                                  # - bools are ok
-    "import-outside-top-level",             # - import should be at top level (leads to issues with imports in func?)
-    "incorrect-blank-line-before-class",    # - 1 blank line required before class docstring
-    "lambda-assignment",                    # - do not assign a lambda expression, use a def
-    "line-too-long",                        # - line too long - let formatter fix this
-    "missing-blank-line-after-summary",     # - blank line after summary
-    "missing-trailing-period",              # - First line should end with a period
-    "multi-line-summary-first-line",        # - Multi-line docstring summary should start at the first line
-    "non-imperative-mood",                  # - First line of docstring should be in imperative mood: "{first_line}"
-    "relative-imports",                     # - Allow relative imports
-    "start-process-with-partial-path",      # - start-process-with-partial-path
-    "subprocess-without-shell-equals-true", # - subprocess-without-shell-equals-true
-    "suspicious-subprocess-import",         # - Want to use subprocess sometimes
-    "undocumented-magic-method",            # - Missing magic method docstring
-    "undocumented-public-init",             # - Missing docstring in __init__
+    "any-type",                                     # - Any ok sometimes
+    "COM",                                          # - flake8-commas, formatter should take care of this?
+    "CPY",                                          # - Don't require copyright
+    "docstring-summary-without-period",             # - First line should end with a period
+    "FBT",                                          # - bools are ok
+    "import-outside-top-level",                     # - import should be at top level (leads to issues with imports in func?)
+    "incorrect-blank-line-after-docstring-summary", # - blank line after summary
+    "incorrect-blank-line-before-class-docstring",  # - 1 blank line required before class docstring
+    "lambda-assignment",                            # - do not assign a lambda expression, use a def
+    "line-too-long",                                # - line too long - let formatter fix this
+    "missing-docstring-returns-section",            # - Missing return from documentation
+    "multiline-docstring-summary-on-separate-line", # - Multi-line docstring summary should start at the first line
+    "non-imperative-docstring-summary",             # - First line of docstring should be in imperative mood: "{first_line}"
+    "relative-imports",                             # - Allow relative imports
+    "start-process-with-partial-path",              # - start-process-with-partial-path
+    "subprocess-without-shell-equals-true",         # - subprocess-without-shell-equals-true
+    "suspicious-subprocess-import",                 # - Want to use subprocess sometimes
+    "undocumented-magic-method",                    # - Missing magic method docstring
+    "undocumented-public-init",                     # - Missing docstring in __init__
+    "undocumented-raised-exception",                # - Missing raises from documentation
 ]
 # fixable = [ "ALL" ]
 unfixable = [
@@ -663,7 +663,7 @@ pip-deps = [
     "rooster>=0.1.1",
     "rust-just>=1.59.0",
     "twine>=7.0.0",
-    "ty>=1.3.0",
+    "ty>=1.4.0",
 ]
 groups = [
     "basedpyright",

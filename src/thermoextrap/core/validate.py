@@ -53,7 +53,7 @@ def validate_alpha(
 
 # * Validators
 # Used by attrs
-def validator_dims(self: Any, attribute: attrs.Attribute[Any], dims: Any) -> None:  # ruff:ignore[unused-function-argument]
+def validator_dims(self: Any, attribute: attrs.Attribute[Any], dims: Any) -> None:  # ruff:ignore[unused-function-parameter]
     """Attrs validator for dimensions"""
     for d in dims:
         if d not in self.data.dims:
@@ -62,8 +62,8 @@ def validator_dims(self: Any, attribute: attrs.Attribute[Any], dims: Any) -> Non
 
 
 def validator_xarray_typevar(
-    self: Any,  # ruff:ignore[unused-function-argument]
-    attribute: attrs.Attribute[Any],  # ruff:ignore[unused-function-argument]
+    self: Any,  # ruff:ignore[unused-function-parameter]
+    attribute: attrs.Attribute[Any],  # ruff:ignore[unused-function-parameter]
     x: Any,
 ) -> None:
     """Attrs validator for xarray"""
