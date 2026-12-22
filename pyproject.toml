@@ -145,7 +145,7 @@ test-extras = [
     { include-group = "test" },
 ]
 test-notebook = [
-    "coverage<=7.13.0",
+    "coverage>=7.18.0",
     "nbval",
     "thermoextrap[viz]",
     { include-group = "test" },

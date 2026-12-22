@@ -176,6 +176,10 @@ jobs:
             python-version: ${{ needs.build-package.outputs.max-python-version }}
             session: test
             options: "--run-slow"
+          # NOTE: problems with nbval in ci....
+          # - os: ubuntu-latest
+          #   python-version: ${{ needs.build-package.outputs.default-python-version }}
+          #   session: test-notebook
           - os: macos-latest
             python-version: ${{ needs.build-package.outputs.default-python-version }}
             session: test
