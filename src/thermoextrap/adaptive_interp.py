@@ -647,7 +647,7 @@ def callback_plot_progress(
         _, ax = plt.subplots()
 
     pred = info_dict["ave"]
-    pred.plot(ax=ax)  # type: ignore[call-arg]  # pyright: ignore[reportCallIssue]
+    pred.plot(ax=ax)  # pyright: ignore[reportCallIssue]
 
     # absolute:
     idealgas.x_ave(pred.beta).plot(ls=":", color="k", ax=ax)
@@ -688,7 +688,7 @@ def plot_polynomial_consistency(
 
         for key in key0, key1:
             if key not in hit:
-                models_dict[key].predict(alphas_lim).mean("rep").plot(  # type: ignore[call-arg] # pyright: ignore[reportCallIssue]
+                models_dict[key].predict(alphas_lim).mean("rep").plot(  # pyright: ignore[reportCallIssue]
                     label=str(np.round(key, 3))  # pyright: ignore[reportUnknownArgumentType]
                 )
                 hit.add(key)

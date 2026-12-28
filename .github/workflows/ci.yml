@@ -180,10 +180,11 @@ jobs:
           # - os: ubuntu-latest
           #   python-version: ${{ needs.build-package.outputs.default-python-version }}
           #   session: test-notebook
-          - os: macos-latest
-            python-version: ${{ needs.build-package.outputs.default-python-version }}
-            session: test
-            options: ""
+          # NOTE: macos-latest being really slow...
+          # - os: macos-latest
+          #   python-version: ${{ needs.build-package.outputs.default-python-version }}
+          #   session: test
+          #   options: ""
           - os: windows-latest
             python-version: ${{ needs.build-package.outputs.default-python-version }}
             session: test
