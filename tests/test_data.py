@@ -61,7 +61,7 @@ def test_xdata_from_ave_raw(fixture) -> None:
     # fixture.xr_test_raw(b)
 
     # base on xarray
-    b = xtrap.DataCentralMoments.from_ave_raw(
+    b = xtrap.DataCentralMoments.from_ave_raw(  # type: ignore[type-var]
         u=a.u,
         xu=a.xu,
         weight=len(a.uv),
