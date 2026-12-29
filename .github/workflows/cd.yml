@@ -83,6 +83,9 @@ jobs:
         with:
           name: Packages
           path: dist
+      # NOTE: Dummy to make sure in lockfile
+      - uses: $/.github/actions/setup-cached-uv-and-python
+        if: false
       - uses: ./.github/actions/setup-cached-uv-and-python
         with:
           python-version-file: ".python-version"

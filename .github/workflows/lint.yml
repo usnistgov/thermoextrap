@@ -38,6 +38,9 @@ jobs:
         with:
           persist-credentials: false
 
+      # NOTE: Dummy to make sure in lockfile
+      - uses: $/.github/actions/setup-cached-uv-and-python
+        if: false
       # Not always needed but some hooks use it...
       - uses: ./.github/actions/setup-cached-uv-and-python
         with:

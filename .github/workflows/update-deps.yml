@@ -32,6 +32,9 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+      # NOTE: Dummy to make sure in lockfile
+      - uses: $/.github/actions/setup-cached-uv-and-python
+        if: false
       - uses: ./.github/actions/setup-cached-uv-and-python
         with:
           python-version-file: ".python-version"
