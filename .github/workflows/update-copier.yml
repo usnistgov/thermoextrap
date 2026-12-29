@@ -21,6 +21,12 @@ env:
   UVX_COMMAND: uvx -crequirements/lock/uvx-tools.txt
 
 jobs:
+  dummy:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: $/.github/actions/setup-cached-uv-and-python
+
   update:
     name: Update template
     runs-on: ubuntu-latest
@@ -48,9 +54,6 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      # NOTE: Dummy to make sure in lockfile
-      - uses: $/.github/actions/setup-cached-uv-and-python
-        if: false
       - uses: ./.github/actions/setup-cached-uv-and-python
         with:
           python-version-file: ".python-version"

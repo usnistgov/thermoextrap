@@ -25,6 +25,12 @@ env:
   FORCE_COLOR: "3"
 
 jobs:
+  dummy:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: $/.github/actions/setup-cached-uv-and-python
+
   rooster:
     name: Rooster update
     runs-on: ubuntu-slim
@@ -42,9 +48,6 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      # NOTE: Dummy to make sure in lockfile
-      - uses: $/.github/actions/setup-cached-uv-and-python
-        if: false
       - uses: ./.github/actions/setup-cached-uv-and-python
         with:
           python-version-file: ".python-version"
