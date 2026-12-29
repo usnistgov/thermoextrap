@@ -242,6 +242,7 @@ def _maybe_actions_lock(
         [
             "gh",
             "actions-lock",
+            "--ignore-local-actions",
             *(["--relock"] if upgrade else []),
             *actions_lock_options,
         ],
