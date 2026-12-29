@@ -21,6 +21,12 @@ env:
   UVX_COMMAND: uvx -crequirements/lock/uvx-tools.txt
 
 jobs:
+  dummy:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: $/.github/actions/setup-cached-uv-and-python
+
   update:
     name: Update template
     runs-on: ubuntu-latest
@@ -44,7 +50,7 @@ jobs:
           #   commit-message: "chore(template): reject new copier update"
           #   title: "chore(template): reject new copier update"
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -104,13 +110,13 @@ jobs:
 
       - name: Sync requirements
         if: steps.check.outputs.changed == 'true'
-        run: $UVX_COMMAND --from rust-just just lock || true
+        run: $UVX_COMMAND --from rust-just just lock --actions-lock || true
 
       - name: Create pull request
         if: steps.check.outputs.changed == 'true'
         id: cpr
         # zizmor: ignore[superfluous-actions]
-        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        uses: peter-evans/create-pull-request@v8.1.4
         with:
           token: ${{ secrets.PAT }}
           add-paths: ${{ matrix.add-paths }}

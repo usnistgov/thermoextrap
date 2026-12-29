@@ -168,7 +168,7 @@ repos:
         alias: requirements
       - id: pip-compile
         alias: requirements
-        entry: uv run tools/uv_locker.py
+        entry: uv run tools/locker.py
         pass_filenames: true
         files: ^requirements/[^/]*\.txt$|^tools/.*\.py$
 
@@ -202,6 +202,8 @@ repos:
           - 'specifying action "\$/.+" in invalid format because ref is missing'
           - "-ignore"
           - 'reusable workflow call "\$/.+" at "uses" is not following the format'
+          - "-ignore"
+          - 'constant expression "false" in condition. remove the if: section'
         language: golang # means renovate will also update `additional_dependencies`
         additional_dependencies:
           # actionlint has a shellcheck integration which extracts shell scripts in `run:` steps from GitHub Actions
