@@ -200,10 +200,11 @@ jobs:
               {"os": "macos-latest", "python-version": python_default_version, "session": "test", "options": ""}
             )
 
-          print(f"{include=:s}")
+
+          print(f"{include=}")
 
           with open(os.getenv("GITHUB_OUTPUT"), "a") as f:
-            f.write(f"{include=:s}\n")
+            f.write(f"include={json.dumps(include)}\n")
 
   test:
     name: Test package across pythons
