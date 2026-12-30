@@ -166,52 +166,51 @@ jobs:
         run: $NOX_COMMAND -s "${session}-${python_version}"
         shell: bash
 
-  prepare-matrix:
-    name: Prepare test matrix
-    needs:
-      - pre_job
-      - build-package
-    if: needs.pre_job.outputs.should_skip != 'true'
-    runs-on: ubuntu-latest
-    outputs:
-      include: ${{ steps.set-matrix.outputs.include }}
-    steps:
-      - id: set-matrix
-        env:
-          python_max_version: ${{ needs.build-package.outputs.max-python-version }}
-          python_default_version: ${{ needs.build-package.outputs.default-python-version }}
-          github_ref: ${{ github.ref }}
-        shell: python
-        run: |
-          import os
-          import json
+  # prepare-matrix:
+  #   name: Prepare test matrix
+  #   needs:
+  #     - pre_job
+  #     - build-package
+  #   if: needs.pre_job.outputs.should_skip != 'true'
+  #   runs-on: ubuntu-latest
+  #   outputs:
+  #     include: ${{ steps.set-matrix.outputs.include }}
+  #   steps:
+  #     - id: set-matrix
+  #       env:
+  #         python_max_version: ${{ needs.build-package.outputs.max-python-version }}
+  #         python_default_version: ${{ needs.build-package.outputs.default-python-version }}
+  #         github_ref: ${{ github.ref }}
+  #       shell: python
+  #       run: |
+  #         import os
+  #         import json
 
-          keys = ("python_max_version", "python_default_version", "github_ref")
-          python_max_version, python_default_version, github_ref = (os.getenv(k) for k in keys)
+  #         keys = ("python_max_version", "python_default_version", "github_ref")
+  #         python_max_version, python_default_version, github_ref = (os.getenv(k) for k in keys)
 
-          include = [
-            {"os": "ubuntu-latest", "python-version": python_max_version, "session": "test", "options": "--run-slow"},
-            {"os": "ubuntu-latest", "python-version": python_default_version, "session": "test-notebook", "options": ""},
-            {"os": "windows-latest", "python-version": python_default_version, "session": "test", "options": ""},
-          ]
+  #         include = [
+  #           {"os": "ubuntu-latest", "python-version": python_max_version, "session": "test", "options": "--run-slow"},
+  #           {"os": "ubuntu-latest", "python-version": python_default_version, "session": "test-notebook", "options": ""},
+  #           {"os": "windows-latest", "python-version": python_default_version, "session": "test", "options": ""},
+  #         ]
 
-          if github_ref == "refs/heads/main":
-            include.append(
-              {"os": "macos-latest", "python-version": python_default_version, "session": "test", "options": ""}
-            )
+  #         if github_ref == "refs/heads/main":
+  #           include.append(
+  #             {"os": "macos-latest", "python-version": python_default_version, "session": "test", "options": ""}
+  #           )
 
+  #         print(f"{include=}")
 
-          print(f"{include=}")
-
-          with open(os.getenv("GITHUB_OUTPUT"), "a") as f:
-            f.write(f"include={json.dumps(include)}\n")
+  #         with open(os.getenv("GITHUB_OUTPUT"), "a") as f:
+  #           f.write(f"include={json.dumps(include)}\n")
 
   test:
     name: Test package across pythons
     needs:
       - pre_job
       - build-package
-      - prepare-matrix
+      # - prepare-matrix
     if: needs.pre_job.outputs.should_skip != 'true'
     runs-on: ${{ matrix.os }}
     strategy:
@@ -229,25 +228,26 @@ jobs:
             python-version: ${{ needs.build-package.outputs.max-python-version }}
             session: test
             options: ""
-        include: ${{ fromJSON(needs.prepare-matrix.outputs.include) }}
-        # include:
-        #   - os: ubuntu-latest
-        #     python-version: ${{ needs.build-package.outputs.max-python-version }}
-        #     session: test
-        #     options: "--run-slow"
-        #   - os: windows-latest
-        #     python-version: ${{ needs.build-package.outputs.default-python-version }}
-        #     session: test
-        #     options: ""
-        #   # NOTE: problems with nbval in ci....
-        #   # - os: ubuntu-latest
-        #   #   python-version: ${{ needs.build-package.outputs.default-python-version }}
-        #   #   session: test-notebook
-        #   # NOTE: macos-latest being really slow...
-        #   # - os: macos-latest
-        #   #   python-version: ${{ needs.build-package.outputs.default-python-version }}
-        #   #   session: test
-        #   #   options: ""
+        # include: ${{ fromJSON(needs.prepare-matrix.outputs.include) }}
+        include:
+          - os: ubuntu-latest
+            python-version: ${{ needs.build-package.outputs.max-python-version }}
+            session: test
+            options: "--run-slow"
+          - os: windows-latest
+            python-version: ${{ needs.build-package.outputs.default-python-version }}
+            session: test
+            options: ""
+          # NOTE: problems with nbval in ci....
+          - os: ubuntu-latest
+            python-version: ${{ needs.build-package.outputs.default-python-version }}
+            session: test-notebook
+            options: ""
+          # NOTE: macos-latest being really slow...
+          # - os: macos-latest
+          #   python-version: ${{ needs.build-package.outputs.default-python-version }}
+          #   session: test
+          #   options: ""
 
     steps:
       - uses: actions/checkout@v7.0.1
