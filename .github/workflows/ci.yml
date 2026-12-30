@@ -181,23 +181,29 @@ jobs:
           python_max_version: ${{ needs.build-package.outputs.max-python-version }}
           python_default_version: ${{ needs.build-package.outputs.default-python-version }}
           github_ref: ${{ github.ref }}
+        shell: python
         run: |
-          # Base include items
-          INCLUDE=$(cat <<EOF
-          [
-            {"os": "ubuntu-latest", "python-version": "$python_max_version", "session": "test", "options": "--run-slow"},
-            {"os": "ubuntu-latest", "python-version": "$python_default_version", "session": "test-notebook", "options": ""},
-            {"os": "windows-latest", "python-version": "$python_default_version", "session": "test", "options": ""}
+          import os
+          import json
+
+          keys = ("python_max_version", "python_default_version", "github_ref")
+          python_max_version, python_default_version, github_ref = (os.getenv(k) for k in keys)
+
+          include = [
+            {"os": "ubuntu-latest", "python-version": python_max_version, "session": "test", "options": "--run-slow"},
+            {"os": "ubuntu-latest", "python-version": python_default_version, "session": "test-notebook", "options": ""},
+            {"os": "windows-latest", "python-version": python_default_version, "session": "test", "options": ""},
           ]
-          EOF
-          )
 
-          # Conditionally append an extra configuration (e.g., on main branch)
-          if [[ "$github_ref" == "refs/heads/main" ]]; then
-            INCLUDE=$(echo "$INCLUDE" | jq -c '. + [{"os": "macos-latest", "python-version": "$python_default_version", "session": "test", "options": ""}]')
-          fi
+          if github_ref == "refs/heads/main":
+            include.append(
+              {"os": "macos-latest", "python-version": python_default_version, "session": "test", "options": ""}
+            )
 
-          echo "include=$INCLUDE" >> "$GITHUB_OUTPUT"
+          print(f"{include=:s}")
+
+          with open(os.getenv("GITHUB_OUTPUT"), "a") as f:
+            f.write(f"{include=:s}\n")
 
   test:
     name: Test package across pythons
