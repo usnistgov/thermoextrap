@@ -166,11 +166,45 @@ jobs:
         run: $NOX_COMMAND -s "${session}-${python_version}"
         shell: bash
 
+  prepare-matrix:
+    name: Prepare test matrix
+    needs:
+      - pre_job
+      - build-package
+    if: needs.pre_job.outputs.should_skip != 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      include: ${{ steps.set-matrix.outputs.include }}
+    steps:
+      - id: set-matrix
+        env:
+          python_max_version: ${{ needs.build-package.outputs.max-python-version }}
+          python_default_version: ${{ needs.build-package.outputs.default-python-version }}
+          github_ref: ${{ github.ref }}
+        run: |
+          # Base include items
+          INCLUDE=$(cat <<EOF
+          [
+            {"os": "ubuntu-latest", "python-version": "$python_max_version", "session": "test", "options": "--run-slow"},
+            {"os": "ubuntu-latest", "python-version": "$python_default_version", "session": "test-notebook", "options": ""},
+            {"os": "windows-latest", "python-version": "$python_default_version", "session": "test", "options": ""}
+          ]
+          EOF
+          )
+
+          # Conditionally append an extra configuration (e.g., on main branch)
+          if [[ "$github_ref" == "refs/heads/main" ]]; then
+            INCLUDE=$(echo "$INCLUDE" | jq -c '. + [{"os": "macos-latest", "python-version": "$python_default_version", "session": "test", "options": ""}]')
+          fi
+
+          echo "include=$INCLUDE" >> "$GITHUB_OUTPUT"
+
   test:
     name: Test package across pythons
     needs:
       - pre_job
       - build-package
+      - prepare-matrix
     if: needs.pre_job.outputs.should_skip != 'true'
     runs-on: ${{ matrix.os }}
     strategy:
@@ -188,24 +222,25 @@ jobs:
             python-version: ${{ needs.build-package.outputs.max-python-version }}
             session: test
             options: ""
-        include:
-          - os: ubuntu-latest
-            python-version: ${{ needs.build-package.outputs.max-python-version }}
-            session: test
-            options: "--run-slow"
-          # NOTE: problems with nbval in ci....
-          # - os: ubuntu-latest
-          #   python-version: ${{ needs.build-package.outputs.default-python-version }}
-          #   session: test-notebook
-          # NOTE: macos-latest being really slow...
-          # - os: macos-latest
-          #   python-version: ${{ needs.build-package.outputs.default-python-version }}
-          #   session: test
-          #   options: ""
-          - os: windows-latest
-            python-version: ${{ needs.build-package.outputs.default-python-version }}
-            session: test
-            options: ""
+        include: ${{ fromJSON(needs.prepare-matrix.outputs.include) }}
+        # include:
+        #   - os: ubuntu-latest
+        #     python-version: ${{ needs.build-package.outputs.max-python-version }}
+        #     session: test
+        #     options: "--run-slow"
+        #   - os: windows-latest
+        #     python-version: ${{ needs.build-package.outputs.default-python-version }}
+        #     session: test
+        #     options: ""
+        #   # NOTE: problems with nbval in ci....
+        #   # - os: ubuntu-latest
+        #   #   python-version: ${{ needs.build-package.outputs.default-python-version }}
+        #   #   session: test-notebook
+        #   # NOTE: macos-latest being really slow...
+        #   # - os: macos-latest
+        #   #   python-version: ${{ needs.build-package.outputs.default-python-version }}
+        #   #   session: test
+        #   #   options: ""
 
     steps:
       - uses: actions/checkout@v7.0.1
