@@ -136,7 +136,7 @@ docs-spelling = [
 ipython = [ "ipython" ]
 mypy = [ "mypy[faster-cache]>=2.5.0" ]
 notebook = [ "ipykernel", "nbclient" ]
-nox = [ "dotenv", "nox>=2026.10.20" ]
+nox = [ "dotenv", "nox>=2026.12.24" ]
 pandas = [ "pandas>=2.3" ]
 pylint = [ "pylint" ]
 pytest = [ "pytest" ]
